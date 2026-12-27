@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # Take over from the copy written by cloud-init (same program, older place).
+  if [ -f /etc/systemd/system/linuxgpu-gpu-health.timer ]; then
+    systemctl disable --now linuxgpu-gpu-health.timer >/dev/null 2>&1 || true
+    rm -f /etc/systemd/system/linuxgpu-gpu-health.timer /etc/systemd/system/linuxgpu-gpu-health.service
+  fi
+  if [ -f /usr/local/sbin/linuxgpu-gpu-health ] && grep -q "Linux GPU" /usr/local/sbin/linuxgpu-gpu-health; then
+    rm -f /usr/local/sbin/linuxgpu-gpu-health
+  fi
+  # Updates now come from GitHub Pages: servers that still have our former address are moved once (a removed source stays removed).
+  S=/etc/apt/sources.list.d/linuxgpu.sources; D=/usr/share/linuxgpu-gpu-health
+  if grep -qs '^URIs: https://apt.linuxgpu.eu/* *$' $S; then
+    install -Dm644 $D/linuxgpu.asc /etc/apt/keyrings/linuxgpu.asc
+    install -Dm644 $D/linuxgpu.pref /etc/apt/preferences.d/linuxgpu
+    install -m644 $D/linuxgpu.sources $S
+  fi
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl enable --now linuxgpu-gpu-health.timer >/dev/null 2>&1 || true
+  systemctl enable --now linuxgpu-gpu-health-update.timer >/dev/null 2>&1 || true
+fi
+exit 0

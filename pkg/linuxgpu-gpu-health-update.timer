@@ -1,0 +1,9 @@
+[Unit]
+Description=Linux GPU - daily update of the gpu-health package
+[Timer]
+OnBootSec=15min
+OnCalendar=daily
+RandomizedDelaySec=6h
+Persistent=true
+[Install]
+WantedBy=timers.target

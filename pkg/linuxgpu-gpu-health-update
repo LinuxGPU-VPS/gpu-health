@@ -1,0 +1,9 @@
+#!/bin/sh
+# Linux GPU: updates the package linuxgpu-gpu-health only, from /etc/apt/sources.list.d/linuxgpu.sources only
+# (the other sources of the system are neither refreshed nor used). Terms art. 9, "Updates of this program".
+set -e
+SRC=/etc/apt/sources.list.d/linuxgpu.sources
+[ -f "$SRC" ] || exit 0
+export DEBIAN_FRONTEND=noninteractive
+apt-get -q update -o Dir::Etc::sourcelist="$SRC" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 >/dev/null
+apt-get -q -y -o Dpkg::Options::=--force-confold install --only-upgrade linuxgpu-gpu-health >/dev/null

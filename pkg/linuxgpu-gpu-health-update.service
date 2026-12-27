@@ -1,0 +1,9 @@
+[Unit]
+Description=Linux GPU - update the gpu-health package (this package only, its own repository)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/apt/sources.list.d/linuxgpu.sources
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/sbin/linuxgpu-gpu-health-update

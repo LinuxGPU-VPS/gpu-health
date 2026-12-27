@@ -1,0 +1,6 @@
+[Unit]
+Description=Linux GPU - GPU health of the VM for the host (gpu-health)
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/linuxgpu-gpu-health
+Nice=10

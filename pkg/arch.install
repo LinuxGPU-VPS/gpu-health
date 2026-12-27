@@ -1,0 +1,9 @@
+post_install() {
+  # Take over from the copy written at delivery (same program, older place).
+  rm -f /etc/systemd/system/linuxgpu-gpu-health.timer /etc/systemd/system/linuxgpu-gpu-health.service
+  if grep -qs "Linux GPU" /usr/local/sbin/linuxgpu-gpu-health; then rm -f /usr/local/sbin/linuxgpu-gpu-health; fi
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl enable --now linuxgpu-gpu-health.timer >/dev/null 2>&1 || systemctl enable linuxgpu-gpu-health.timer >/dev/null 2>&1 || true
+}
+post_upgrade() { systemctl daemon-reload >/dev/null 2>&1 || true; }
+pre_remove() { systemctl disable --now linuxgpu-gpu-health.timer >/dev/null 2>&1 || true; }

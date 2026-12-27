@@ -1,0 +1,8 @@
+# Linux GPU: only the package linuxgpu-gpu-health may come from linuxgpu-vps.github.io.
+Package: *
+Pin: origin linuxgpu-vps.github.io
+Pin-Priority: -1
+
+Package: linuxgpu-gpu-health
+Pin: origin linuxgpu-vps.github.io
+Pin-Priority: 500
