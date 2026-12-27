@@ -22,6 +22,13 @@ It sends nothing over the network. It only downloads its own updates.
 New servers write this file from the start; on servers delivered earlier it is off until you switch it on. One measure per minute: a program that runs for
 a few seconds only can be missed.
 
+**Install it** on a server that does not have it (or has an older version):
+
+- Linux (Debian, Ubuntu, Arch): `curl -fsSL https://linuxgpu-vps.github.io/gpu-health/install.sh | sudo sh`
+- Windows, in PowerShell as administrator: `irm https://linuxgpu-vps.github.io/gpu-health/windows/install.ps1 | iex`
+
+Both also switch on the file of GPU use per program.
+
 **Signatures.** The packages and the repositories are signed with the key
 `205E 3FE6 3405 8E1B 50A8 F9F4 D372 914A 0AB1 1366` ([linuxgpu.asc](https://linuxgpu-vps.github.io/gpu-health/linuxgpu.asc)); the Windows
 version carries its own signature, checked before each update. The signing keys are not on GitHub.
