@@ -1,0 +1,31 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Linux GPU
+Label: Linux GPU gpu-health
+Suite: stable
+Codename: stable
+Date: Sun, 27 Dec 2026 10:50:51 GMT
+Architectures: all amd64
+Components: main
+SHA256:
+ b556c9016a3bf82de8ffe26ed64ff7cb2657ab5ce1254cca0a6428fc2d97f890 1132 main/binary-all/Packages
+ e09e022fef925a6bfa8005216f09177228d5a7af617d99dd2ea2f3c00f90f118 701 main/binary-all/Packages.gz
+ b556c9016a3bf82de8ffe26ed64ff7cb2657ab5ce1254cca0a6428fc2d97f890 1132 main/binary-amd64/Packages
+ e09e022fef925a6bfa8005216f09177228d5a7af617d99dd2ea2f3c00f90f118 701 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEIF4/5jQFjhtQqPn003KRSgqxE2YFAmsw7YsACgkQ03KRSgqx
+E2a7gQ//aevl+dX63Lmvuvy6UoveHKwvsNEEFS1KrA5vE4vFpSPfzB/R5O1Hn4PI
+yOraaIKZ4bn7n4N4scnCk3aSELfFQ+MnN9qm66pTr/Vd1Uyu5AntqluVBcu1pRE8
+sLuRXVAeKinq7hwwBKv7sVeb53yHLY60ba46ufaCRkTAfkCfm0LI91PWo1vHS4Uy
+lsFPesBIF9131gniNpKOySsvJvnryCHEmXUPzsKBehooydKY5OpeOlf4GLIEDY7n
+qVg/GbqGCTq4tTPywjZet9k3EzZzNTZBMW2l0dl5lsesaj1w9w95ZcvHBWx/qIw+
+/OqBT2WkleW1klw9+BFPrUQU0TFle7+e+o9cFpCPfvIqOv8PmJQWQAs8nDvUu5lY
+gE1B5PA6BHjDcu9spXaADwHRWydDo9Omhw+XtqmIRILvLX/Cs+cp0Q6+7uhctdmY
+kUXLHDsC7dPVrIaS5y9gKL7zneG56yYE4nidDGYPdotDDE8Cik2SoK4LtwKGAOk8
+p/oMQkOJSjvM4Oq4cIGasEKgk3mjdKOt/S2wYSsIyssrwKKy/11FzFMZKZECUeNa
+Bl89Vm1Q37FVBeDt2ccCuckJxREsEbMnB2OtcO3Og9XG+xsxMOo9xj5Lfz7Po1Bw
+/R3R61w9HciHYeQvxMZwhruTWx3SJqSW+xeDsA6PeFkGmNfKqtA=
+=hOyM
+-----END PGP SIGNATURE-----

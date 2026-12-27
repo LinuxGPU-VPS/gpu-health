@@ -1,0 +1,21 @@
+Package: linuxgpu-gpu-health
+Version: 5.0.0
+Architecture: all
+Maintainer: Linux GPU <contact@linuxgpu.eu>
+Depends: python3, systemd
+Section: admin
+Priority: optional
+Homepage: https://github.com/LinuxGPU-VPS/gpu-health
+Filename: pool/main/linuxgpu-gpu-health_5.0.0_all.deb
+Size: 10028
+SHA256: cad8a86f7ba91a09b74bcd8c7b4c3af3ba35b81491e2fc3a776effc5196077b5
+SHA512: fcebe0a98fdd7cdaa05a4decbfd8bcbe8d589b7accfacf26b2bf556ebdd3d3169b41bb93628198e85a994f1327820a9f8871904163edd9a5c9328ff75a3facdc
+Description: Linux GPU - GPU check: GPU health and GPU use per program
+ Records the technical state of the Intel GPU every minute in
+ /run/linuxgpu-gpu-health.json (device, driver incidents, video acceleration,
+ GPU load, free disk and memory), read by the host of virtual servers through
+ the QEMU agent to detect GPU failures. If switched on, also writes the GPU use
+ of each program over the last 72 hours to /var/log/linuxgpu-gpu-programs.csv,
+ which stays on the server (linuxgpu-gpu-health programs on|off).
+ Nothing leaves the server by the network. Described in article 9 of the
+ Linux GPU terms (https://linuxgpu.eu/en/terms/).
