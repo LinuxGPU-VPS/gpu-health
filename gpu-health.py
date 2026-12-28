@@ -98,6 +98,7 @@ ERROR_MAX = 4 << 20   # bytes read from an error dump
 ERROR_KEEP_RX = re.compile(r"^(GPU HANG|Active process|Reason:|Process:|PID:|Comm:|\s*(ESR|IPEHR|ACTHD):|\s*IDLE\?)"
                            r"|context: .*guilty 1|^\s*\S+ command stream:|^\s*(hung|guilty)\b", re.I)
 PID_RX = re.compile(r"in (\S+) \[(\d+)\]")
+VERSION = "5.0.4"      # changed by the publishing script
 # Process details (GPU libraries, Chromium GPU flags, ANV variables) only once the terms version of 28/12/2026 is in
 # force for every client: 28/01/2027 00:00 Paris. Before that date only the GPU error state is summarised.
 PROCESS_INFO_FROM = 1801090800
@@ -376,7 +377,7 @@ def main():
             pass
     res = disk_mem(st, st.pop("oom_new", []))
     save(STATE, st)
-    save(OUT, {"v": 5, "os": "linux", "engines": engines, "ts": now, "status": status, "reasons": reasons, "driver": driver,
+    save(OUT, {"v": 5, "agent": VERSION, "os": "linux", "engines": engines, "ts": now, "status": status, "reasons": reasons, "driver": driver,
                "driver_version": driver_version, "kernel": os.uname().release, "render": render, "wedged": wedged, "vaapi": vaapi,
                "hangs_1h": len(st["hangs"]), "last_hang": st["hangs"][-1] if st["hangs"] else None,
                "gpu_busy": busy, **res})

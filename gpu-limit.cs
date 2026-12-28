@@ -41,7 +41,7 @@ static class GpuLimit {
   }
   static void WriteStatus(long seq) {
     string names = sendLog ? string.Join(",", held.Values.Select(x => x.Name).Distinct().OrderBy(x => x).Take(10).Select(Json)) : "";
-    try { File.WriteAllText(Status, "{\"v\":2,\"os\":\"windows\",\"ts\":" + Unix() + ",\"seq\":" + seq + ",\"level\":" + level + ",\"state\":" + Json(state) + ",\"off\":" + (enabled ? "false" : "true") +
+    try { File.WriteAllText(Status, "{\"v\":2,\"version\":" + Json(Version) + ",\"os\":\"windows\",\"ts\":" + Unix() + ",\"seq\":" + seq + ",\"level\":" + level + ",\"state\":" + Json(state) + ",\"off\":" + (enabled ? "false" : "true") +
       ",\"held\":" + held.Count + ",\"programs\":[" + names + "],\"events\":[" + (sendLog ? string.Join(",", events) : "") + "]}"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
   }
   static bool Setting(string text, string key) {      // both are on without a file or a line

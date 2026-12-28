@@ -15,6 +15,7 @@ No request for EXPIRE_S (host stopped, server moved): everything runs normally a
 """
 import glob, json, os, re, signal, sys, threading, time
 
+VERSION = "1.0.0"      # changed by the publishing script
 REQUEST, STATUS, LOG = "/run/linuxgpu-gpu-limit.request", "/run/linuxgpu-gpu-limit.json", "/var/log/linuxgpu-gpu-limit.log"
 CONF, DEFAULTS = "/etc/linuxgpu/gpu-limit.conf", {"enabled": True, "send_log": True}
 CG, CHILD = "/sys/fs/cgroup", "linuxgpu-limit"
@@ -155,7 +156,7 @@ class Limiter:
         self.names.clear()
 
     def status(self, seq):
-        write(STATUS + ".tmp", json.dumps({"v": 2, "ts": int(time.time()), "seq": seq, "level": self.level, "state": self.state, "off": not self.set["enabled"],
+        write(STATUS + ".tmp", json.dumps({"v": 2, "version": VERSION, "ts": int(time.time()), "seq": seq, "level": self.level, "state": self.state, "off": not self.set["enabled"],
                                            "held": len(self.names), "programs": sorted(set(self.names.values()))[:10] if self.set["send_log"] else [],
                                            "events": self.events}))
         os.chmod(STATUS + ".tmp", 0o644); os.replace(STATUS + ".tmp", STATUS)
