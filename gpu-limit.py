@@ -15,7 +15,7 @@ No request for EXPIRE_S (host stopped, server moved): everything runs normally a
 """
 import glob, json, os, re, signal, sys, threading, time
 
-VERSION = "1.0.0"      # changed by the publishing script
+VERSION = "1.0.1"      # changed by the publishing script
 REQUEST, STATUS, LOG = "/run/linuxgpu-gpu-limit.request", "/run/linuxgpu-gpu-limit.json", "/var/log/linuxgpu-gpu-limit.log"
 CONF, DEFAULTS = "/etc/linuxgpu/gpu-limit.conf", {"enabled": True, "send_log": True}
 CG, CHILD = "/sys/fs/cgroup", "linuxgpu-limit"

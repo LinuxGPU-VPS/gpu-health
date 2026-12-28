@@ -9,7 +9,7 @@ using System; using System.Collections.Generic; using System.Diagnostics; using 
 using System.Runtime.InteropServices; using System.Text; using System.Text.RegularExpressions; using System.Threading;
 
 static class GpuLimit {
-  const string Version = "1.0.0", Dir = @"C:\Program Files\LinuxGPU\", Conf = Dir + "gpu-limit.conf", Req = Dir + "gpu-limit.request", Status = Dir + "gpu-limit.json", LogF = Dir + "gpu-limit.log", Paused = Dir + "gpu-limit.paused";
+  const string Version = "1.0.1", Dir = @"C:\Program Files\LinuxGPU\", Conf = Dir + "gpu-limit.conf", Req = Dir + "gpu-limit.request", Status = Dir + "gpu-limit.json", LogF = Dir + "gpu-limit.log", Paused = Dir + "gpu-limit.paused";
   const int ExpireS = 60, PeriodMs = 100, MinPct = 3;
   // the screen of the customer, the remote desktop and Windows itself
   static readonly Regex Keep = new Regex(@"^(System|Idle|Registry|csrss|smss|wininit|winlogon|services|lsass|svchost|dwm|explorer|LogonUI|fontdrvhost|sihost|ctfmon|rdpclip|WUDFHost|ShellHost|ShellExperienceHost|StartMenuExperienceHost|SearchHost|SearchApp|TextInputHost|ApplicationFrameHost|Taskmgr|LockApp|MsMpEng|qemu-ga|sshd|sunshine.*|gpu-limit)$", RegexOptions.IgnoreCase);
