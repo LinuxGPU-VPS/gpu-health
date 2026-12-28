@@ -19,3 +19,23 @@ Description: Linux GPU - GPU check: GPU health and GPU use per program
  which stays on the server (linuxgpu-gpu-health programs on|off).
  Nothing leaves the server by the network. Described in article 9 of the
  Linux GPU terms (https://linuxgpu.eu/en/terms/).
+
+Package: linuxgpu-gpu-limit
+Version: 1.0.0
+Architecture: all
+Maintainer: Linux GPU <contact@linuxgpu.eu>
+Depends: python3, systemd
+Section: admin
+Priority: optional
+Homepage: https://github.com/LinuxGPU-VPS/gpu-health
+Filename: pool/main/linuxgpu-gpu-limit_1.0.0_all.deb
+Size: 5804
+SHA256: 3e1b56d2a3e9cfaebfd423bd0644734adef0e80c5749a077e999190bdbca8ec7
+SHA512: 6eebecbe15d91bc3bff51fa50598f817b28f78b7d863673c32a412c205113f34d4d8cfeedb7b60a0c8d0cc4b5c43ab5a60fc7c1736a6088121618f4e698eecbb
+Description: Linux GPU - slows down only the program that uses too much of the shared GPU
+ When another server needs the GPU and this one uses more than its plan, the
+ programs that use the GPU most are paused for a part of the time, so that the
+ rest of the server stays fast. Nothing is stopped. Alone on the GPU, there is
+ no limit. The last lines of its log and the names of the slowed
+ down programs are sent to the console of the customer; send_log = no in
+ /etc/linuxgpu/gpu-limit.conf keeps them on the server.
