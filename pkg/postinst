@@ -16,6 +16,13 @@ if [ "$1" = configure ]; then
     install -Dm644 $D/linuxgpu.pref /etc/apt/preferences.d/linuxgpu
     install -m644 $D/linuxgpu.sources $S
   fi
+  # 5.0.2: "apt install linuxgpu-gpu-limit" (our optional program) works from the same repository. Only allows it, installs nothing; written
+  # once, so an owner who deletes the file keeps it deleted.
+  P=/etc/apt/preferences.d/linuxgpu-gpu-limit
+  if [ -f $S ] && [ -f /etc/apt/preferences.d/linuxgpu ] && [ ! -e $P ] && { [ -z "$2" ] || dpkg --compare-versions "$2" lt 5.0.2; }; then
+    printf 'Package: linuxgpu-gpu-limit\nPin: origin linuxgpu-vps.github.io\nPin-Priority: 500\n' > $P
+    chmod 644 $P
+  fi
   systemctl daemon-reload >/dev/null 2>&1 || true
   systemctl enable --now linuxgpu-gpu-health.timer >/dev/null 2>&1 || true
   systemctl enable --now linuxgpu-gpu-health-update.timer >/dev/null 2>&1 || true
