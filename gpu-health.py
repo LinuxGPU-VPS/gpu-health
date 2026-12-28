@@ -98,9 +98,9 @@ ERROR_MAX = 4 << 20   # bytes read from an error dump
 ERROR_KEEP_RX = re.compile(r"^(GPU HANG|Active process|Reason:|Process:|PID:|Comm:|\s*(ESR|IPEHR|ACTHD):|\s*IDLE\?)"
                            r"|context: .*guilty 1|^\s*\S+ command stream:|^\s*(hung|guilty)\b", re.I)
 PID_RX = re.compile(r"in (\S+) \[(\d+)\]")
-# Process details (GPU libraries, Chromium GPU flags, ANV variables) only once the terms version of 22/12/2026 is in
-# force for every client: 22/01/2027 00:00 Paris. Before that date only the GPU error state is summarised.
-PROCESS_INFO_FROM = 1800572400
+# Process details (GPU libraries, Chromium GPU flags, ANV variables) only once the terms version of 28/12/2026 is in
+# force for every client: 28/01/2027 00:00 Paris. Before that date only the GPU error state is summarised.
+PROCESS_INFO_FROM = 1801090800
 
 
 def error_summary():
