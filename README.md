@@ -29,6 +29,20 @@ a few seconds only can be missed.
 
 Both also switch on the file of GPU use per program.
 
+## linuxgpu-gpu-limit (optional, Debian and Ubuntu)
+
+A separate program, installed only if you want it: `curl -fsSL https://linuxgpu-vps.github.io/gpu-health/limit/install.sh | sudo sh`
+
+The GPU of a virtual server is shared. While nobody else needs it, you can use more than your plan. When another server needs it and yours is above
+its plan, our host has to limit yours. With this program, **only your programs that use the GPU are slowed down** (paused for a part of each tenth of
+a second) and the rest of your server stays fast. Nothing is stopped, and the limit goes away step by step when the GPU is free again.
+
+- **Settings**: `/etc/linuxgpu/gpu-limit.conf`. `enabled = no` switches it off. By default, our host reads the last lines of the log and the names
+  of the slowed down programs (names only: no files, no arguments), to show them in your console. `send_log = no` keeps them on your server: our host
+  then only sees the level of the limit and how many programs it applies to.
+- **Log**: `/var/log/linuxgpu-gpu-limit.log`
+- **Updates**: with `apt upgrade`. **Remove it**: `sudo apt remove linuxgpu-gpu-limit`
+
 **Signatures.** The packages and the repositories are signed with the key
 `205E 3FE6 3405 8E1B 50A8 F9F4 D372 914A 0AB1 1366` ([linuxgpu.asc](https://linuxgpu-vps.github.io/gpu-health/linuxgpu.asc)); the Windows
 version carries its own signature, checked before each update. The signing keys are not on GitHub.

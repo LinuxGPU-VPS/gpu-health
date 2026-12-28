@@ -1,0 +1,15 @@
+Package: linuxgpu-gpu-limit
+Version: @VERSION@
+Architecture: all
+Maintainer: Linux GPU <contact@linuxgpu.eu>
+Depends: python3, systemd
+Section: admin
+Priority: optional
+Homepage: https://github.com/LinuxGPU-VPS/gpu-health
+Description: Linux GPU - slows down only the program that uses too much of the shared GPU
+ When another server needs the GPU and this one uses more than its plan, the
+ programs that use the GPU most are paused for a part of the time, so that the
+ rest of the server stays fast. Nothing is stopped. Alone on the GPU, there is
+ no limit. The last lines of its log and the names of the slowed
+ down programs are sent to the console of the customer; send_log = no in
+ /etc/linuxgpu/gpu-limit.conf keeps them on the server.

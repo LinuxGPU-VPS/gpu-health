@@ -1,0 +1,12 @@
+[Unit]
+Description=Linux GPU - slows down only the program that uses too much of the shared GPU
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/sbin/linuxgpu-gpu-limit
+ExecStopPost=/usr/bin/python3 /usr/sbin/linuxgpu-gpu-limit --release
+Restart=always
+RestartSec=2
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target

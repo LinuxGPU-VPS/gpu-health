@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then rm -f /run/linuxgpu-gpu-limit.request /run/linuxgpu-gpu-limit.json; fi
+if [ "$1" = purge ]; then rm -f /var/log/linuxgpu-gpu-limit.log /var/log/linuxgpu-gpu-limit.log.1; fi
+systemctl daemon-reload >/dev/null 2>&1 || true
+exit 0
