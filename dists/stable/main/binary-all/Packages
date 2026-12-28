@@ -21,17 +21,17 @@ Description: Linux GPU - GPU check: GPU health and GPU use per program
  Linux GPU terms (https://linuxgpu.eu/en/terms/).
 
 Package: linuxgpu-gpu-limit
-Version: 1.0.0
+Version: 1.0.1
 Architecture: all
 Maintainer: Linux GPU <contact@linuxgpu.eu>
 Depends: python3, systemd
 Section: admin
 Priority: optional
 Homepage: https://github.com/LinuxGPU-VPS/gpu-health
-Filename: pool/main/linuxgpu-gpu-limit_1.0.0_all.deb
-Size: 5804
-SHA256: 3e1b56d2a3e9cfaebfd423bd0644734adef0e80c5749a077e999190bdbca8ec7
-SHA512: 6eebecbe15d91bc3bff51fa50598f817b28f78b7d863673c32a412c205113f34d4d8cfeedb7b60a0c8d0cc4b5c43ab5a60fc7c1736a6088121618f4e698eecbb
+Filename: pool/main/linuxgpu-gpu-limit_1.0.1_all.deb
+Size: 5848
+SHA256: db2965dea8c3db745aba937821bb5e4133fee44cc8372ea21a1d12f0aa55bfb2
+SHA512: d376ab4edd3c6cd11dec61358bf1e1c81221f7b772a8acfbca214ef89781e4dbe1fd8d5fa57bd8f24a6082534488827c88ece22e030feaa5485eefd77a738c5c
 Description: Linux GPU - slows down only the program that uses too much of the shared GPU
  When another server needs the GPU and this one uses more than its plan, the
  programs that use the GPU most are paused for a part of the time, so that the

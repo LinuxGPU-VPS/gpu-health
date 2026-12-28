@@ -19,7 +19,7 @@ using System; using System.Collections.Generic; using System.Diagnostics; using 
 using System.Runtime.InteropServices; using System.Text; using System.Text.RegularExpressions; using System.Threading;
 
 static class GpuLimit {
-  const string Version = "1.0.0", Dir = @"C:\Program Files\LinuxGPU\", Conf = Dir + "gpu-limit.conf", Req = Dir + "gpu-limit.request", Status = Dir + "gpu-limit.json", LogF = Dir + "gpu-limit.log", Paused = Dir + "gpu-limit.paused";
+  const string Version = "1.0.1", Dir = @"C:\Program Files\LinuxGPU\", Conf = Dir + "gpu-limit.conf", Req = Dir + "gpu-limit.request", Status = Dir + "gpu-limit.json", LogF = Dir + "gpu-limit.log", Paused = Dir + "gpu-limit.paused";
   const int ExpireS = 60, PeriodMs = 100, MinPct = 3;
   // the screen of the customer, the remote desktop and Windows itself
   static readonly Regex Keep = new Regex(@"^(System|Idle|Registry|csrss|smss|wininit|winlogon|services|lsass|svchost|dwm|explorer|LogonUI|fontdrvhost|sihost|ctfmon|rdpclip|WUDFHost|ShellHost|ShellExperienceHost|StartMenuExperienceHost|SearchHost|SearchApp|TextInputHost|ApplicationFrameHost|Taskmgr|LockApp|MsMpEng|qemu-ga|sshd|sunshine.*|gpu-limit)$", RegexOptions.IgnoreCase);
@@ -217,9 +217,9 @@ if (-not (Get-ChildItem $D)) { Remove-Item $D -Force }
   Register-ScheduledTask -TaskName $T -Action (New-ScheduledTaskAction -Execute "$D\gpu-limit.exe" -Argument 'watch') -Trigger (New-ScheduledTaskTrigger -AtStartup) `
     -Settings $s -User 'SYSTEM' -RunLevel Highest -Force | Out-Null
   $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LinuxGPULimit'; New-Item $k -Force | Out-Null
-  @{ DisplayName = 'Linux GPU limit'; DisplayVersion = '1.0.0'; Publisher = 'Linux GPU'; URLInfoAbout = 'https://github.com/LinuxGPU-VPS/gpu-health'
+  @{ DisplayName = 'Linux GPU limit'; DisplayVersion = '1.0.1'; Publisher = 'Linux GPU'; URLInfoAbout = 'https://github.com/LinuxGPU-VPS/gpu-health'
      UninstallString = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$D\gpu-limit-remove.ps1`"" }.GetEnumerator() | ForEach-Object { Set-ItemProperty $k $_.Key $_.Value }
   Start-ScheduledTask -TaskName $T; Start-Sleep 3
-  if (Get-Process gpu-limit -ErrorAction SilentlyContinue) { Write-Host "Installed (1.0.0). Settings: $D\gpu-limit.conf    Log: $D\gpu-limit.log" }
+  if (Get-Process gpu-limit -ErrorAction SilentlyContinue) { Write-Host "Installed (1.0.1). Settings: $D\gpu-limit.conf    Log: $D\gpu-limit.log" }
   else { throw 'The program did not start. Our support can help: https://console.linuxgpu.eu' }
 }
